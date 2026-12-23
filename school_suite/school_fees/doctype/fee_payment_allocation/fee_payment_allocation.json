@@ -1,0 +1,122 @@
+{
+ "autoname": "hash",
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fee_ledger_entry",
+  "sales_invoice",
+  "student",
+  "school_class",
+  "fee_head",
+  "cb_1",
+  "payment_type",
+  "payment_no",
+  "payment_date",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "fee_ledger_entry",
+   "fieldtype": "Link",
+   "label": "Fee Ledger Entry",
+   "options": "Fee Ledger Entry",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "search_index": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Student",
+   "options": "Student"
+  },
+  {
+   "fieldname": "school_class",
+   "fieldtype": "Link",
+   "label": "Class",
+   "options": "School Class"
+  },
+  {
+   "fieldname": "fee_head",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Fee Head",
+   "options": "Fee Head"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_type",
+   "fieldtype": "Link",
+   "label": "Payment Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "payment_no",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Payment No",
+   "options": "payment_type"
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Payment Date",
+   "search_index": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Fees",
+ "name": "Fee Payment Allocation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Accountant"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

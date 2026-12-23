@@ -1,0 +1,282 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div id="student-portal-app" class="container mt-4">
+	<div class="row">
+		<div class="col-md-12">
+			<h1 class="mb-4">Student Portal</h1>
+			<div id="portal-loading" class="text-center">
+				<div class="spinner-border" role="status">
+					<span class="sr-only">Loading...</span>
+				</div>
+				<p>Loading your data...</p>
+			</div>
+			<div id="portal-content" style="display: none;">
+				<!-- Navigation Tabs -->
+				<ul class="nav nav-tabs mb-4" role="tablist">
+					<li class="nav-item">
+						<a class="nav-link active" data-toggle="tab" href="#profile">Profile</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#attendance">Attendance</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#results">Results</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#fees">Fees</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#notices">Notices</a>
+					</li>
+				</ul>
+
+				<!-- Tab Content -->
+				<div class="tab-content">
+					<!-- Profile Tab -->
+					<div id="profile" class="tab-pane fade show active">
+						<div class="row">
+							<div class="col-md-4 text-center">
+								<img id="student-image" src="" class="rounded-circle mb-3" width="150" height="150" alt="Student Photo">
+								<h3 id="student-name"></h3>
+								<p class="text-muted" id="student-class"></p>
+							</div>
+							<div class="col-md-8">
+								<div class="card">
+									<div class="card-header bg-primary text-white">
+										<h5>Personal Information</h5>
+									</div>
+									<div class="card-body" id="profile-info"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Attendance Tab -->
+					<div id="attendance" class="tab-pane fade">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="card mb-3">
+									<div class="card-header bg-info text-white">
+										<h5>Today's Attendance</h5>
+									</div>
+									<div class="card-body" id="today-attendance"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="card mb-3">
+									<div class="card-header bg-success text-white">
+										<h5>This Month</h5>
+									</div>
+									<div class="card-body" id="month-attendance"></div>
+								</div>
+							</div>
+						</div>
+						<h4>Recent Attendance</h4>
+						<div id="recent-attendance"></div>
+					</div>
+
+					<!-- Results Tab -->
+					<div id="results" class="tab-pane fade">
+						<h3>Exam Results</h3>
+						<div id="results-data"></div>
+					</div>
+
+					<!-- Fees Tab -->
+					<div id="fees" class="tab-pane fade">
+						<div class="alert alert-warning">
+							<h4>Total Outstanding: Rs. <span id="total-due">0</span></h4>
+						</div>
+						<h4>Outstanding Invoices</h4>
+						<div id="outstanding-fees"></div>
+					</div>
+
+					<!-- Notices Tab -->
+					<div id="notices" class="tab-pane fade">
+						<div id="notices-list"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+let portalData = null;
+
+$(document).ready(function() {
+	loadPortalData();
+});
+
+function loadPortalData() {
+	frappe.call({
+		method: "school_suite.portals.student_portal.get_student_portal_data",
+		callback: function(r) {
+			if (r.message) {
+				portalData = r.message;
+				renderPortal();
+				$('#portal-loading').hide();
+				$('#portal-content').show();
+			}
+		}
+	});
+}
+
+function renderPortal() {
+	renderProfile();
+	renderAttendance();
+	renderResults();
+	renderFees();
+	renderNotices();
+}
+
+function renderProfile() {
+	let profile = portalData.profile;
+	
+	$('#student-name').text(profile.student_name);
+	$('#student-class').text(`Class: ${profile.school_class} ${profile.section || ''} | Roll No: ${profile.roll_no || 'N/A'}`);
+	
+	if (profile.image) {
+		$('#student-image').attr('src', profile.image);
+	} else {
+		$('#student-image').attr('src', '/assets/frappe/images/default-avatar.png');
+	}
+	
+	let html = `
+		<p><strong>GR Number:</strong> ${profile.gr_number}</p>
+		<p><strong>Date of Birth:</strong> ${profile.date_of_birth || 'N/A'}</p>
+		<p><strong>Gender:</strong> ${profile.gender || 'N/A'}</p>
+		<p><strong>Blood Group:</strong> ${profile.blood_group || 'N/A'}</p>
+		<p><strong>Guardian:</strong> ${profile.guardian_name || 'N/A'}</p>
+		<p><strong>Mobile:</strong> ${profile.mobile || 'N/A'}</p>
+	`;
+	$('#profile-info').html(html);
+}
+
+function renderAttendance() {
+	let att = portalData.attendance;
+	
+	// Today's attendance
+	if (att.today) {
+		let html = `
+			<h4 class="text-${att.today.status === 'Present' ? 'success' : 'warning'}">${att.today.status}</h4>
+			<p><strong>Check In:</strong> ${att.today.check_in || 'N/A'}</p>
+			<p><strong>Check Out:</strong> ${att.today.check_out || 'N/A'}</p>
+		`;
+		$('#today-attendance').html(html);
+	} else {
+		$('#today-attendance').html('<p>Not marked yet</p>');
+	}
+	
+	// This month
+	let monthHtml = `
+		<ul class="list-unstyled">
+			<li><strong>Present:</strong> ${att.month.Present || 0}</li>
+			<li><strong>Late:</strong> ${att.month.Late || 0}</li>
+			<li><strong>Absent:</strong> ${att.month.Absent || 0}</li>
+			<li><strong>Leave:</strong> ${att.month.Leave || 0}</li>
+		</ul>
+	`;
+	$('#month-attendance').html(monthHtml);
+	
+	// Recent
+	let recentHtml = '<table class="table table-striped"><thead><tr><th>Date</th><th>Status</th><th>Check In</th><th>Check Out</th></tr></thead><tbody>';
+	att.recent.forEach(r => {
+		recentHtml += `
+			<tr>
+				<td>${r.attendance_date}</td>
+				<td><span class="badge badge-${r.status === 'Present' ? 'success' : 'warning'}">${r.status}</span></td>
+				<td>${r.check_in || '-'}</td>
+				<td>${r.check_out || '-'}</td>
+			</tr>
+		`;
+	});
+	recentHtml += '</tbody></table>';
+	$('#recent-attendance').html(recentHtml);
+}
+
+function renderResults() {
+	let html = '';
+	
+	if (portalData.results && portalData.results.length > 0) {
+		portalData.results.forEach(exam => {
+			html += `
+				<div class="card mb-3">
+					<div class="card-header bg-primary text-white">
+						<h5>${exam.exam_name} ${exam.term ? '(' + exam.term + ')' : ''}</h5>
+						<p class="mb-0">Total: ${exam.total_obtained}/${exam.total_max} (${exam.percentage.toFixed(2)}%)</p>
+					</div>
+					<div class="card-body">
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th>Subject</th>
+									<th>Marks</th>
+									<th>Percentage</th>
+									<th>Grade</th>
+								</tr>
+							</thead>
+							<tbody>
+			`;
+			
+			exam.subjects.forEach(subj => {
+				html += `
+					<tr>
+						<td>${subj.subject}</td>
+						<td>${subj.absent ? 'Absent' : subj.marks_obtained + '/' + subj.max_marks}</td>
+						<td>${subj.percentage ? subj.percentage.toFixed(2) + '%' : '-'}</td>
+						<td>${subj.grade || '-'}</td>
+					</tr>
+				`;
+			});
+			
+			html += `
+							</tbody>
+						</table>
+					</div>
+				</div>
+			`;
+		});
+	} else {
+		html = '<p class="text-muted">No exam results available yet.</p>';
+	}
+	
+	$('#results-data').html(html);
+}
+
+function renderFees() {
+	let fees = portalData.fees;
+	
+	$('#total-due').text(fees.total_due.toLocaleString());
+	
+	let html = '<table class="table table-striped"><thead><tr><th>Date</th><th>Due Date</th><th>Amount</th></tr></thead><tbody>';
+	fees.outstanding.forEach(inv => {
+		html += `
+			<tr>
+				<td>${inv.posting_date}</td>
+				<td>${inv.due_date}</td>
+				<td>Rs. ${inv.outstanding_amount.toLocaleString()}</td>
+			</tr>
+		`;
+	});
+	html += '</tbody></table>';
+	$('#outstanding-fees').html(html);
+}
+
+function renderNotices() {
+	let html = '';
+	portalData.notices.forEach(notice => {
+		html += `
+			<div class="card mb-3">
+				<div class="card-header">
+					<strong>${notice.title}</strong>
+					<small class="text-muted float-right">${notice.publish_date}</small>
+				</div>
+				<div class="card-body">${notice.body}</div>
+			</div>
+		`;
+	});
+	$('#notices-list').html(html || '<p>No notices available.</p>');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+﻿version: '3.8'
+
+services:
+  frappe:
+    build: .
+    container_name: school_suite_frappe
+    volumes:
+      - ./:/workspace/school_suite
+      - frappe-bench:/workspace/frappe-bench
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+      - "6787:6787"
+    environment:
+      - SHELL=/bin/bash
+    stdin_open: true
+    tty: true
+    depends_on:
+      - mariadb
+      - redis-cache
+      - redis-queue
+    command: sleep infinity
+
+  mariadb:
+    image: mariadb:10.6
+    container_name: school_suite_mariadb
+    environment:
+      - MYSQL_ROOT_PASSWORD=admin123
+      - MYSQL_DATABASE=school_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis-cache:
+    image: redis:alpine
+    container_name: school_suite_redis_cache
+    ports:
+      - "6379:6379"
+
+  redis-queue:
+    image: redis:alpine
+    container_name: school_suite_redis_queue
+    ports:
+      - "6380:6379"
+
+  redis-socketio:
+    image: redis:alpine
+    container_name: school_suite_redis_socketio
+    ports:
+      - "6381:6379"
+
+volumes:
+  frappe-bench:
+  mariadb-data:

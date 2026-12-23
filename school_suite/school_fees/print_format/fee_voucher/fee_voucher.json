@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-22 15:00:00.000000",
+ "modified": "2026-12-22 15:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "name": "Fee Voucher",
+ "module": "School Fees",
+ "doc_type": "Sales Invoice",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "{%- set v = get_voucher(doc) -%}\n{%- macro m(x) -%}{{ frappe.utils.fmt_money(x, currency=doc.currency) }}{%- endmacro -%}\n<style>\n.voucher td.copy { width: 33.3%; vertical-align: top; padding: 0 10px; border-right: 1px dashed #888; }\n.voucher td.copy:last-child { border-right: 0; }\n.voucher h4 { margin: 0; text-align: center; font-size: 13pt; }\n.voucher .sub { text-align: center; margin-bottom: 6px; }\n.voucher .box { width: 100%; border-collapse: collapse; font-size: 9pt; }\n.voucher .box td, .voucher .box th { border: 1px solid #999; padding: 3px 5px; }\n.voucher .num { text-align: right; white-space: nowrap; }\n.voucher .info { width: 100%; font-size: 9pt; margin-bottom: 6px; }\n.voucher .note { font-size: 8pt; margin-top: 6px; white-space: pre-wrap; }\n</style>\n<table class=\"voucher\" style=\"width:100%\"><tr>\n{% for copy in v.copies %}\n<td class=\"copy\">\n<h4>{{ doc.company }}</h4>\n<div class=\"sub\">{{ _(\"Fee Voucher\") }} - {{ v.month }}<br><b>{{ _(copy) }}</b></div>\n<table class=\"info\">\n<tr><td>{{ _(\"Voucher No\") }}</td><td class=\"num\">{{ doc.name }}</td></tr>\n<tr><td>{{ _(\"GR No\") }}</td><td class=\"num\">{{ v.student.name }}</td></tr>\n<tr><td>{{ _(\"Student\") }}</td><td class=\"num\"><b>{{ v.student.student_name | e }}</b></td></tr>\n<tr><td>{{ _(\"Guardian\") }}</td><td class=\"num\">{{ (v.student.guardian_name or \"\") | e }}</td></tr>\n<tr><td>{{ _(\"Class\") }}</td><td class=\"num\">{{ doc.school_class }}</td></tr>\n<tr><td>{{ _(\"Due Date\") }}</td><td class=\"num\"><b>{{ frappe.utils.formatdate(doc.due_date) }}</b></td></tr>\n</table>\n<table class=\"box\">\n<tr><th>{{ _(\"Fee\") }}</th><th class=\"num\">{{ _(\"Amount\") }}</th></tr>\n{% for l in v.lines %}\n<tr><td>{{ l.head | e }}</td><td class=\"num\">{{ m(l.gross) }}</td></tr>\n{% if l.discount %}<tr><td>&nbsp; {{ _(\"Discount\") }}</td><td class=\"num\">-{{ m(l.discount) }}</td></tr>{% endif %}\n{% endfor %}\n{% if v.arrears %}<tr><td>{{ _(\"Previous Dues\") }}</td><td class=\"num\">{{ m(v.arrears) }}</td></tr>{% endif %}\n{% set paid = doc.grand_total - doc.outstanding_amount %}\n{% if paid > 0 %}<tr><td>{{ _(\"Already Paid\") }}</td><td class=\"num\">-{{ m(paid) }}</td></tr>{% endif %}\n<tr><th>{{ _(\"Total Payable\") }}</th><th class=\"num\">{{ m(v.payable) }}</th></tr>\n</table>\n{% if v.note %}<div class=\"note\">{{ v.note | e }}</div>{% endif %}\n</td>\n{% endfor %}\n</tr></table>\n",
+ "css": ".print-format { max-width: 297mm; orientation: Landscape; page-size: A4; margin-top: 8mm; margin-bottom: 8mm; margin-left: 8mm; margin-right: 8mm; }\n@media print { @page { size: A4 landscape; margin: 8mm; } }",
+ "disabled": 0,
+ "margin_top": 8,
+ "margin_bottom": 8,
+ "margin_left": 8,
+ "margin_right": 8,
+ "font_size": 10,
+ "default_print_language": "en"
+}

@@ -1,0 +1,130 @@
+{
+ "autoname": "PROMO-.YYYY.-.####",
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "from_session",
+  "from_class",
+  "cb_1",
+  "to_session",
+  "to_class",
+  "sb_2",
+  "get_students",
+  "students",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_session",
+   "fieldtype": "Link",
+   "label": "From Session",
+   "options": "Academic Session",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_class",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From Class",
+   "options": "School Class",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "to_session",
+   "fieldtype": "Link",
+   "label": "To Session",
+   "options": "Academic Session",
+   "reqd": 1
+  },
+  {
+   "description": "Leave empty for the final class: promoted students are marked as having completed school",
+   "fieldname": "to_class",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "To Class",
+   "options": "School Class"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "get_students",
+   "fieldtype": "Button",
+   "label": "Get Students"
+  },
+  {
+   "fieldname": "students",
+   "fieldtype": "Table",
+   "label": "Students",
+   "options": "Student Promotion Row"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Student Promotion",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Academics",
+ "name": "Student Promotion",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Office",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

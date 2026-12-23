@@ -1,0 +1,1 @@
+school_suite.patches.add_portal_user_fields

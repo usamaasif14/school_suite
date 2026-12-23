@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-22 15:00:00.000000",
+ "modified": "2026-12-22 15:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "doctype": "Print Format",
+ "name": "Fee Receipt",
+ "module": "School Fees",
+ "doc_type": "Fee Collection",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "{%- set company = frappe.db.get_single_value(\"School Settings\", \"company\") -%}\n{%- set currency = frappe.db.get_value(\"Company\", company, \"default_currency\") -%}\n<div style=\"text-align:center\"><h3 style=\"margin:0\">{{ company }}</h3><p>{{ _(\"Fee Receipt\") }}</p></div>\n<table style=\"width:100%\"><tr><td>{{ _(\"Receipt No\") }}: <b>{{ doc.name }}</b></td><td style=\"text-align:right\">{{ frappe.utils.formatdate(doc.posting_date) }}</td></tr>\n<tr><td>{{ _(\"Received From\") }}: <b>{{ (doc.guardian_name or doc.family) | e }}</b></td><td style=\"text-align:right\">{{ doc.mode_of_payment }}{% if doc.reference_no %} ({{ doc.reference_no | e }}){% endif %}</td></tr></table>\n<table class=\"table table-bordered\" style=\"margin-top:10px\"><tr><th>{{ _(\"Student\") }}</th><th>{{ _(\"Month\") }}</th><th style=\"text-align:right\">{{ _(\"Paid\") }}</th></tr>\n{% for r in doc.invoices if r.allocated %}<tr><td>{{ (r.student_name or \"\") | e }}</td><td>{{ frappe.utils.formatdate(r.fee_month, \"MMMM yyyy\") if r.fee_month else \"\" }}</td><td style=\"text-align:right\">{{ frappe.utils.fmt_money(r.allocated) }}</td></tr>{% endfor %}\n{% if doc.advance_amount %}<tr><td colspan=\"2\">{{ _(\"Advance\") }}</td><td style=\"text-align:right\">{{ frappe.utils.fmt_money(doc.advance_amount) }}</td></tr>{% endif %}\n<tr><th colspan=\"2\">{{ _(\"Total Received\") }}</th><th style=\"text-align:right\">{{ frappe.utils.fmt_money(doc.amount, currency=currency) }}</th></tr>\n<tr><td colspan=\"2\">{{ _(\"Remaining Dues\") }}</td><td style=\"text-align:right\">{{ frappe.utils.fmt_money(doc.remaining_due, currency=currency) }}</td></tr></table>\n",
+ "css": "",
+ "disabled": 0,
+ "margin_top": 8,
+ "margin_bottom": 8,
+ "margin_left": 8,
+ "margin_right": 8,
+ "font_size": 10,
+ "default_print_language": "en"
+}

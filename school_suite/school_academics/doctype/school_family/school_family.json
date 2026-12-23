@@ -1,0 +1,212 @@
+{
+ "autoname": "FAM-.#####",
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "guardian_name",
+  "relation",
+  "nic",
+  "mobile",
+  "whatsapp",
+  "cb_1",
+  "mother_name",
+  "mother_mobile",
+  "email",
+  "occupation",
+  "preferred_language",
+  "receive_messages",
+  "sb_2",
+  "address",
+  "cb_3",
+  "customer",
+  "notes"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "guardian_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Father / Guardian Name",
+   "reqd": 1
+  },
+  {
+   "default": "Father",
+   "fieldname": "relation",
+   "fieldtype": "Select",
+   "label": "Relation",
+   "options": "Father\nMother\nGuardian"
+  },
+  {
+   "fieldname": "nic",
+   "fieldtype": "Data",
+   "label": "CNIC / National ID"
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mobile",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Leave empty if it is the same as Mobile",
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mother_name",
+   "fieldtype": "Data",
+   "label": "Mother Name"
+  },
+  {
+   "fieldname": "mother_mobile",
+   "fieldtype": "Data",
+   "label": "Mother Mobile",
+   "search_index": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "occupation",
+   "fieldtype": "Data",
+   "label": "Occupation"
+  },
+  {
+   "default": "English",
+   "fieldname": "preferred_language",
+   "fieldtype": "Select",
+   "label": "Preferred Language",
+   "options": "English\nUrdu\nRoman Urdu"
+  },
+  {
+   "default": "1",
+   "fieldname": "receive_messages",
+   "fieldtype": "Check",
+   "label": "Receive Messages"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Accounts Customer",
+   "no_copy": 1,
+   "options": "Customer",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "group": "Students",
+   "link_doctype": "Student",
+   "link_fieldname": "family"
+  },
+  {
+   "group": "Fees",
+   "link_doctype": "Fee Collection",
+   "link_fieldname": "family"
+  },
+  {
+   "group": "Fees",
+   "link_doctype": "Fee Follow Up",
+   "link_fieldname": "family"
+  },
+  {
+   "group": "Communication",
+   "link_doctype": "School Complaint",
+   "link_fieldname": "family"
+  },
+  {
+   "group": "Communication",
+   "link_doctype": "Message Log",
+   "link_fieldname": "family"
+  }
+ ],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Academics",
+ "name": "School Family",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Accountant",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Office",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "guardian_name,mobile,nic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "guardian_name",
+ "track_changes": 1
+}

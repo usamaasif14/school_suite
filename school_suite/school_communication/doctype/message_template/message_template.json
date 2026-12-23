@@ -1,0 +1,133 @@
+{
+ "autoname": "field:event",
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "event",
+  "enabled",
+  "placeholders",
+  "sb_1",
+  "body_english",
+  "body_urdu",
+  "body_roman",
+  "sb_2",
+  "whatsapp_english",
+  "cb_3",
+  "whatsapp_urdu",
+  "whatsapp_roman"
+ ],
+ "fields": [
+  {
+   "fieldname": "event",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Event",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "placeholders",
+   "fieldtype": "Small Text",
+   "label": "Placeholders",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_1",
+   "fieldtype": "Section Break",
+   "label": "Message"
+  },
+  {
+   "fieldname": "body_english",
+   "fieldtype": "Small Text",
+   "label": "English",
+   "reqd": 1
+  },
+  {
+   "fieldname": "body_urdu",
+   "fieldtype": "Small Text",
+   "label": "Urdu"
+  },
+  {
+   "fieldname": "body_roman",
+   "fieldtype": "Small Text",
+   "label": "Roman Urdu"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "Approved WhatsApp Template Names"
+  },
+  {
+   "fieldname": "whatsapp_english",
+   "fieldtype": "Data",
+   "label": "English"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_urdu",
+   "fieldtype": "Data",
+   "label": "Urdu"
+  },
+  {
+   "fieldname": "whatsapp_roman",
+   "fieldtype": "Data",
+   "label": "Roman Urdu"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Communication",
+ "name": "Message Template",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Office"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

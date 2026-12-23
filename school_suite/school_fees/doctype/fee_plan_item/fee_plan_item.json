@@ -1,0 +1,57 @@
+{
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fee_head",
+  "frequency",
+  "amount",
+  "charge_month"
+ ],
+ "fields": [
+  {
+   "fieldname": "fee_head",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fee Head",
+   "options": "Fee Head",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "fee_head.frequency",
+   "fieldname": "frequency",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Frequency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "description": "Needed for Annual heads",
+   "fieldname": "charge_month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Charge Month",
+   "options": "\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Fees",
+ "name": "Fee Plan Item",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

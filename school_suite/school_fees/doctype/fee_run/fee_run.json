@@ -1,0 +1,217 @@
+{
+ "autoname": "FEE-RUN-.YYYY.-.####",
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "run_type",
+  "session",
+  "fee_month",
+  "cb_1",
+  "posting_date",
+  "due_date",
+  "status",
+  "sb_2",
+  "all_classes",
+  "classes",
+  "cb_3",
+  "fee_head",
+  "amount",
+  "sb_4",
+  "invoices_created",
+  "students_skipped",
+  "cb_5",
+  "total_billed",
+  "error_details",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Regular",
+   "fieldname": "run_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Run Type",
+   "options": "Regular\nCustom\nLate Fee\nAbsent Fine",
+   "reqd": 1
+  },
+  {
+   "fieldname": "session",
+   "fieldtype": "Link",
+   "label": "Session",
+   "options": "Academic Session",
+   "reqd": 1
+  },
+  {
+   "description": "Any date in the month",
+   "fieldname": "fee_month",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fee Month",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nQueued\nRunning\nCompleted\nCompleted With Errors\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "all_classes",
+   "fieldtype": "Check",
+   "label": "All Classes"
+  },
+  {
+   "depends_on": "eval:!doc.all_classes",
+   "fieldname": "classes",
+   "fieldtype": "Table",
+   "label": "Classes",
+   "options": "Fee Run Class"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.run_type=='Custom'",
+   "fieldname": "fee_head",
+   "fieldtype": "Link",
+   "label": "Fee Head",
+   "mandatory_depends_on": "eval:doc.run_type=='Custom'",
+   "options": "Fee Head"
+  },
+  {
+   "depends_on": "eval:doc.run_type=='Custom'",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "mandatory_depends_on": "eval:doc.run_type=='Custom'"
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "invoices_created",
+   "fieldtype": "Int",
+   "label": "Invoices Created",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "students_skipped",
+   "fieldtype": "Int",
+   "label": "Students With Nothing To Charge",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_billed",
+   "fieldtype": "Currency",
+   "label": "Total Billed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_details",
+   "fieldtype": "Long Text",
+   "label": "Error Details",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Fee Run",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Fees",
+ "name": "Fee Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Accountant",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

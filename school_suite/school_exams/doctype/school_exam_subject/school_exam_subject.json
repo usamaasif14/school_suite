@@ -1,0 +1,56 @@
+﻿{
+ "creation": "2026-12-22 16:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "subject",
+  "max_marks",
+  "passing_marks",
+  "weightage"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Subject",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "max_marks",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Max Marks",
+   "reqd": 1,
+   "default": 100
+  },
+  {
+   "columns": 2,
+   "fieldname": "passing_marks",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Passing Marks"
+  },
+  {
+   "columns": 1,
+   "fieldname": "weightage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Weightage",
+   "default": 100
+  }
+ ],
+ "istable": 1,
+ "modified": "2026-12-22 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Exams",
+ "name": "School Exam Subject",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

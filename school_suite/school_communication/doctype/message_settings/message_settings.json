@@ -1,0 +1,172 @@
+{
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "test_mode",
+  "channel",
+  "sms_fallback",
+  "cb_1",
+  "signature",
+  "daily_limit",
+  "sb_2",
+  "phone_number_id",
+  "access_token",
+  "api_version",
+  "cb_3",
+  "app_secret",
+  "verify_token",
+  "webhook_url",
+  "sb_4",
+  "fee_reminder_days",
+  "cb_5",
+  "send_birthday_wishes",
+  "sb_6",
+  "office_message"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Messages are written to the Message Log but never sent",
+   "fieldname": "test_mode",
+   "fieldtype": "Check",
+   "label": "Test Mode"
+  },
+  {
+   "default": "WhatsApp",
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Send By",
+   "options": "WhatsApp\nSMS"
+  },
+  {
+   "fieldname": "sms_fallback",
+   "fieldtype": "Check",
+   "label": "Use SMS If WhatsApp Fails"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "For example the school name",
+   "fieldname": "signature",
+   "fieldtype": "Data",
+   "label": "Message Signature"
+  },
+  {
+   "default": "5000",
+   "fieldname": "daily_limit",
+   "fieldtype": "Int",
+   "label": "Maximum Messages Per Day"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp Business (Meta Cloud API)"
+  },
+  {
+   "fieldname": "phone_number_id",
+   "fieldtype": "Data",
+   "label": "Phone Number Id"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Access Token"
+  },
+  {
+   "default": "v23.0",
+   "fieldname": "api_version",
+   "fieldtype": "Data",
+   "label": "Api Version"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Used to check that incoming messages really come from Meta",
+   "fieldname": "app_secret",
+   "fieldtype": "Password",
+   "label": "App Secret"
+  },
+  {
+   "description": "Any secret text. Enter the same text in the Meta webhook page",
+   "fieldname": "verify_token",
+   "fieldtype": "Password",
+   "label": "Verify Token"
+  },
+  {
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "label": "Webhook Url",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break",
+   "label": "Reminders"
+  },
+  {
+   "default": "0",
+   "fieldname": "fee_reminder_days",
+   "fieldtype": "Int",
+   "label": "Send Fee Reminder This Many Days Before Due Date"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "send_birthday_wishes",
+   "fieldtype": "Check",
+   "label": "Send Birthday Wishes"
+  },
+  {
+   "fieldname": "sb_6",
+   "fieldtype": "Section Break",
+   "label": "Chat Bot"
+  },
+  {
+   "description": "Shown when a parent asks for contact details",
+   "fieldname": "office_message",
+   "fieldtype": "Small Text",
+   "label": "School Office Details"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Communication",
+ "name": "Message Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "School Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

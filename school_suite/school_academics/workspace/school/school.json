@@ -1,0 +1,405 @@
+{
+ "creation": "2026-12-22 15:00:00.000000",
+ "modified": "2026-12-22 15:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "name": "School",
+ "module": "School Academics",
+ "label": "School",
+ "title": "School",
+ "type": "Workspace",
+ "icon": "school",
+ "public": 1,
+ "standard": 1,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "sequence_id": 1.0,
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "School Admin"
+  },
+  {
+   "role": "School Accountant"
+  },
+  {
+   "role": "School Office"
+  },
+  {
+   "role": "School Teacher"
+  }
+ ],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Daily Work</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Student\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fee Collection\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Student Attendance Tool\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Admission Enquiry\", \"col\": 3}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Students\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Fees\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Attendance\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Parents\", \"col\": 4}}, {\"id\": \"c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "label": "Student",
+   "link_to": "Student",
+   "doc_view": "List"
+  },
+  {
+   "type": "DocType",
+   "label": "Fee Collection",
+   "link_to": "Fee Collection",
+   "doc_view": "List"
+  },
+  {
+   "type": "DocType",
+   "label": "Student Attendance Tool",
+   "link_to": "Student Attendance Tool",
+   "doc_view": ""
+  },
+  {
+   "type": "DocType",
+   "label": "Admission Enquiry",
+   "link_to": "Admission Enquiry",
+   "doc_view": "List"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Students",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Student",
+   "link_type": "DocType",
+   "link_to": "Student",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "School Family",
+   "link_type": "DocType",
+   "link_to": "School Family",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Admission Enquiry",
+   "link_type": "DocType",
+   "link_to": "Admission Enquiry",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Student Promotion",
+   "link_type": "DocType",
+   "link_to": "Student Promotion",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Class Strength",
+   "link_type": "Report",
+   "link_to": "Class Strength",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "report_ref_doctype": "Student"
+  },
+  {
+   "type": "Card Break",
+   "label": "Fees",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 9,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fee Collection",
+   "link_type": "DocType",
+   "link_to": "Fee Collection",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fee Run",
+   "link_type": "DocType",
+   "link_to": "Fee Run",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fee Plan",
+   "link_type": "DocType",
+   "link_to": "Fee Plan",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Student Discount",
+   "link_type": "DocType",
+   "link_to": "Student Discount",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fee Follow Up",
+   "link_type": "DocType",
+   "link_to": "Fee Follow Up",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fee Head",
+   "link_type": "DocType",
+   "link_to": "Fee Head",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Sales Invoice",
+   "link_type": "DocType",
+   "link_to": "Sales Invoice",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Fee Defaulters",
+   "link_type": "Report",
+   "link_to": "Fee Defaulters",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "report_ref_doctype": "Fee Ledger Entry"
+  },
+  {
+   "type": "Link",
+   "label": "Fee Head Summary",
+   "link_type": "Report",
+   "link_to": "Fee Head Summary",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "report_ref_doctype": "Fee Ledger Entry"
+  },
+  {
+   "type": "Card Break",
+   "label": "Attendance",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Student Attendance Tool",
+   "link_type": "DocType",
+   "link_to": "Student Attendance Tool",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Student Attendance",
+   "link_type": "DocType",
+   "link_to": "Student Attendance",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Attendance Device",
+   "link_type": "DocType",
+   "link_to": "Attendance Device",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Attendance Punch",
+   "link_type": "DocType",
+   "link_to": "Attendance Punch",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Monthly Attendance Register",
+   "link_type": "Report",
+   "link_to": "Monthly Attendance Register",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "report_ref_doctype": "Student Attendance"
+  },
+  {
+   "type": "Card Break",
+   "label": "Parents",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Message Log",
+   "link_type": "DocType",
+   "link_to": "Message Log",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Bot Conversation",
+   "link_type": "DocType",
+   "link_to": "Bot Conversation",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "School Notice",
+   "link_type": "DocType",
+   "link_to": "School Notice",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "School Complaint",
+   "link_type": "DocType",
+   "link_to": "School Complaint",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Message Template",
+   "link_type": "DocType",
+   "link_to": "Message Template",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "School Settings",
+   "link_type": "DocType",
+   "link_to": "School Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Message Settings",
+   "link_type": "DocType",
+   "link_to": "Message Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Academic Session",
+   "link_type": "DocType",
+   "link_to": "Academic Session",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "School Class",
+   "link_type": "DocType",
+   "link_to": "School Class",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "School Section",
+   "link_type": "DocType",
+   "link_to": "School Section",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": []
+}

@@ -1,0 +1,317 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div id="parent-portal-app" class="container mt-4">
+	<div class="row">
+		<div class="col-md-12">
+			<h1 class="mb-4">Parent Portal</h1>
+			<div id="portal-loading" class="text-center">
+				<div class="spinner-border" role="status">
+					<span class="sr-only">Loading...</span>
+				</div>
+				<p>Loading your data...</p>
+			</div>
+			<div id="portal-content" style="display: none;">
+				<!-- Navigation Tabs -->
+				<ul class="nav nav-tabs mb-4" role="tablist">
+					<li class="nav-item">
+						<a class="nav-link active" data-toggle="tab" href="#overview">Overview</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#students">Students</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#fees">Fees</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#attendance">Attendance</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#results">Results</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#notices">Notices</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#complaints">Complaints</a>
+					</li>
+				</ul>
+
+				<!-- Tab Content -->
+				<div class="tab-content">
+					<!-- Overview Tab -->
+					<div id="overview" class="tab-pane fade show active">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="card mb-3">
+									<div class="card-header bg-primary text-white">
+										<h5>Family Information</h5>
+									</div>
+									<div class="card-body" id="family-info"></div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="card mb-3">
+									<div class="card-header bg-warning text-white">
+										<h5>Fee Summary</h5>
+									</div>
+									<div class="card-body" id="fee-summary"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Students Tab -->
+					<div id="students" class="tab-pane fade">
+						<div id="students-list" class="row"></div>
+					</div>
+
+					<!-- Fees Tab -->
+					<div id="fees" class="tab-pane fade">
+						<h4>Outstanding Fees</h4>
+						<div id="outstanding-fees" class="mb-4"></div>
+						<h4>Payment History</h4>
+						<div id="payment-history"></div>
+					</div>
+
+					<!-- Attendance Tab -->
+					<div id="attendance" class="tab-pane fade">
+						<div id="attendance-data"></div>
+					</div>
+
+					<!-- Results Tab -->
+					<div id="results" class="tab-pane fade">
+						<div id="results-data"></div>
+					</div>
+
+					<!-- Notices Tab -->
+					<div id="notices" class="tab-pane fade">
+						<div id="notices-list"></div>
+					</div>
+
+					<!-- Complaints Tab -->
+					<div id="complaints" class="tab-pane fade">
+						<button class="btn btn-primary mb-3" onclick="showComplaintForm()">File New Complaint</button>
+						<div id="complaint-form" style="display: none;" class="card mb-3">
+							<div class="card-body">
+								<h5>New Complaint</h5>
+								<div class="form-group">
+									<label>Subject</label>
+									<input type="text" class="form-control" id="complaint-subject">
+								</div>
+								<div class="form-group">
+									<label>Description</label>
+									<textarea class="form-control" rows="4" id="complaint-description"></textarea>
+								</div>
+								<button class="btn btn-primary" onclick="submitComplaint()">Submit</button>
+								<button class="btn btn-secondary" onclick="hideComplaintForm()">Cancel</button>
+							</div>
+						</div>
+						<div id="complaints-list"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+let portalData = null;
+
+// Load portal data on page load
+$(document).ready(function() {
+	loadPortalData();
+});
+
+function loadPortalData() {
+	frappe.call({
+		method: "school_suite.portals.parent_portal.get_portal_data",
+		callback: function(r) {
+			if (r.message) {
+				portalData = r.message;
+				renderPortal();
+				$('#portal-loading').hide();
+				$('#portal-content').show();
+			}
+		}
+	});
+}
+
+function renderPortal() {
+	renderFamilyInfo();
+	renderFeeSummary();
+	renderStudents();
+	renderFees();
+	renderAttendance();
+	renderNotices();
+	renderComplaints();
+}
+
+function renderFamilyInfo() {
+	let html = `
+		<p><strong>Guardian:</strong> ${portalData.family.guardian_name}</p>
+		<p><strong>Mobile:</strong> ${portalData.family.mobile || 'N/A'}</p>
+		<p><strong>Email:</strong> ${portalData.family.email || 'N/A'}</p>
+		<p><strong>Address:</strong> ${portalData.family.address || 'N/A'}</p>
+	`;
+	$('#family-info').html(html);
+}
+
+function renderFeeSummary() {
+	let html = `
+		<h3 class="text-danger">Rs. ${portalData.fees.total_due.toLocaleString()}</h3>
+		<p>Total Outstanding</p>
+		<a href="#fees" data-toggle="tab" class="btn btn-sm btn-primary">View Details</a>
+	`;
+	$('#fee-summary').html(html);
+}
+
+function renderStudents() {
+	let html = '';
+	portalData.students.forEach(student => {
+		html += `
+			<div class="col-md-4 mb-3">
+				<div class="card">
+					<div class="card-body text-center">
+						${student.image ? `<img src="${student.image}" class="rounded-circle mb-2" width="80" height="80">` : ''}
+						<h5>${student.student_name}</h5>
+						<p class="mb-1"><strong>Class:</strong> ${student.school_class} ${student.section || ''}</p>
+						<p class="mb-1"><strong>Roll No:</strong> ${student.roll_no || 'N/A'}</p>
+						<button class="btn btn-sm btn-primary mt-2" onclick="viewStudentResults('${student.name}')">View Results</button>
+					</div>
+				</div>
+			</div>
+		`;
+	});
+	$('#students-list').html(html);
+}
+
+function renderFees() {
+	let outstandingHtml = '<table class="table table-striped"><thead><tr><th>Student</th><th>Month</th><th>Due Date</th><th>Amount</th><th>Action</th></tr></thead><tbody>';
+	portalData.fees.outstanding.forEach(inv => {
+		outstandingHtml += `
+			<tr>
+				<td>${inv.student_name || ''}</td>
+				<td>${inv.fee_month || ''}</td>
+				<td>${inv.due_date}</td>
+				<td>Rs. ${inv.outstanding.toLocaleString()}</td>
+				<td><button class="btn btn-sm btn-primary" onclick="downloadVoucher('${inv.name}')">Download</button></td>
+			</tr>
+		`;
+	});
+	outstandingHtml += '</tbody></table>';
+	$('#outstanding-fees').html(outstandingHtml);
+
+	let paymentsHtml = '<table class="table table-striped"><thead><tr><th>Date</th><th>Amount</th><th>Mode</th></tr></thead><tbody>';
+	portalData.fees.payment_history.forEach(pay => {
+		paymentsHtml += `
+			<tr>
+				<td>${pay.posting_date}</td>
+				<td>Rs. ${pay.total_amount.toLocaleString()}</td>
+				<td>${pay.mode_of_payment}</td>
+			</tr>
+		`;
+	});
+	paymentsHtml += '</tbody></table>';
+	$('#payment-history').html(paymentsHtml);
+}
+
+function renderAttendance() {
+	let html = '';
+	portalData.students.forEach(student => {
+		let att = portalData.attendance[student.name];
+		html += `
+			<div class="card mb-3">
+				<div class="card-header"><h5>${student.student_name}</h5></div>
+				<div class="card-body">
+					<p><strong>Today:</strong> ${att.today ? att.today.status : 'Not marked yet'}</p>
+					<p><strong>This Month:</strong> Present: ${att.month.Present || 0}, Late: ${att.month.Late || 0}, Absent: ${att.month.Absent || 0}, Leave: ${att.month.Leave || 0}</p>
+				</div>
+			</div>
+		`;
+	});
+	$('#attendance-data').html(html);
+}
+
+function renderNotices() {
+	let html = '';
+	portalData.notices.forEach(notice => {
+		html += `
+			<div class="card mb-3">
+				<div class="card-header"><strong>${notice.title}</strong> <small class="text-muted">${notice.publish_date}</small></div>
+				<div class="card-body">${notice.body}</div>
+			</div>
+		`;
+	});
+	$('#notices-list').html(html || '<p>No notices available.</p>');
+}
+
+function renderComplaints() {
+	let html = '';
+	portalData.complaints.forEach(complaint => {
+		html += `
+			<div class="card mb-2">
+				<div class="card-body">
+					<h6>${complaint.subject} <span class="badge badge-${complaint.status === 'Resolved' ? 'success' : 'warning'}">${complaint.status}</span></h6>
+					<p class="text-muted small">${complaint.creation}</p>
+					<p>${complaint.description}</p>
+				</div>
+			</div>
+		`;
+	});
+	$('#complaints-list').html(html || '<p>No complaints filed.</p>');
+}
+
+function viewStudentResults(student) {
+	frappe.call({
+		method: "school_suite.portals.parent_portal.get_student_results",
+		args: {student: student},
+		callback: function(r) {
+			if (r.message) {
+				let html = '<h4>Exam Results</h4>';
+				r.message.forEach(exam => {
+					html += `<div class="card mb-3"><div class="card-header"><strong>${exam.exam}</strong></div><div class="card-body"><table class="table table-sm"><thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>`;
+					exam.subjects.forEach(subj => {
+						html += `<tr><td>${subj.subject}</td><td>${subj.absent ? 'Absent' : subj.marks_obtained + '/' + subj.max_marks}</td><td>${subj.grade || ''}</td></tr>`;
+					});
+					html += '</tbody></table></div></div>';
+				});
+				$('#results-data').html(html);
+				$('a[href="#results"]').tab('show');
+			}
+		}
+	});
+}
+
+function showComplaintForm() {
+	$('#complaint-form').show();
+}
+
+function hideComplaintForm() {
+	$('#complaint-form').hide();
+	$('#complaint-subject').val('');
+	$('#complaint-description').val('');
+}
+
+function submitComplaint() {
+	frappe.call({
+		method: "school_suite.portals.parent_portal.file_complaint",
+		args: {
+			subject: $('#complaint-subject').val(),
+			description: $('#complaint-description').val()
+		},
+		callback: function(r) {
+			if (r.message) {
+				frappe.msgprint('Complaint filed successfully!');
+				hideComplaintForm();
+				loadPortalData();
+			}
+		}
+	});
+}
+
+function downloadVoucher(invoice) {
+	window.open('/api/method/school_suite.portals.parent_portal.download_fee_voucher?invoice=' + invoice);
+}
+</script>
+{% endblock %}

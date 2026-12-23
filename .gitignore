@@ -1,0 +1,17 @@
+﻿*.pyc
+*.egg-info
+__pycache__/
+node_modules/
+*.swp
+*.swo
+.DS_Store
+*.log
+sites/
+*.db
+*.sqlite
+.vscode/
+.idea/
+dist/
+build/
+*.pem
+*.key

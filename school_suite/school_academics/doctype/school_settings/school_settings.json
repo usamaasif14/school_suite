@@ -1,0 +1,250 @@
+{
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "current_session",
+  "cb_1",
+  "country_code",
+  "default_language",
+  "gr_prefix",
+  "sb_2",
+  "enable_fees",
+  "enable_attendance",
+  "cb_3",
+  "enable_messaging",
+  "enable_bot",
+  "sb_4",
+  "fee_due_day",
+  "late_fee_grace_days",
+  "late_fee_head",
+  "late_fee_amount",
+  "cb_5",
+  "absent_fine_head",
+  "absent_fine_amount",
+  "fee_income_account",
+  "voucher_note",
+  "sb_6",
+  "late_after",
+  "min_checkout_gap",
+  "cb_7",
+  "auto_mark_absent",
+  "absent_after",
+  "holiday_list"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "current_session",
+   "fieldtype": "Link",
+   "label": "Current Academic Session",
+   "options": "Academic Session"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "92",
+   "description": "Used to turn local numbers such as 0300 1234567 into international format",
+   "fieldname": "country_code",
+   "fieldtype": "Data",
+   "label": "Phone Country Code",
+   "reqd": 1
+  },
+  {
+   "default": "English",
+   "fieldname": "default_language",
+   "fieldtype": "Select",
+   "label": "Default Message Language",
+   "options": "English\nUrdu\nRoman Urdu"
+  },
+  {
+   "description": "Optional. Used when the GR number is left empty",
+   "fieldname": "gr_prefix",
+   "fieldtype": "Data",
+   "label": "GR Number Prefix"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "Modules In This School's Package"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_fees",
+   "fieldtype": "Check",
+   "label": "Fees"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_attendance",
+   "fieldtype": "Check",
+   "label": "Attendance"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_messaging",
+   "fieldtype": "Check",
+   "label": "Messaging"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_bot",
+   "fieldtype": "Check",
+   "label": "Parent Chat Bot"
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "default": "10",
+   "fieldname": "fee_due_day",
+   "fieldtype": "Int",
+   "label": "Fee Due Day Of Month"
+  },
+  {
+   "default": "0",
+   "fieldname": "late_fee_grace_days",
+   "fieldtype": "Int",
+   "label": "Late Fee Grace Days"
+  },
+  {
+   "fieldname": "late_fee_head",
+   "fieldtype": "Link",
+   "label": "Late Fee Head",
+   "options": "Fee Head"
+  },
+  {
+   "fieldname": "late_fee_amount",
+   "fieldtype": "Currency",
+   "label": "Late Fee Amount"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "absent_fine_head",
+   "fieldtype": "Link",
+   "label": "Absent Fine Head",
+   "options": "Fee Head"
+  },
+  {
+   "fieldname": "absent_fine_amount",
+   "fieldtype": "Currency",
+   "label": "Absent Fine Per Day"
+  },
+  {
+   "description": "Leave empty to use the company default",
+   "fieldname": "fee_income_account",
+   "fieldtype": "Link",
+   "label": "Fee Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "voucher_note",
+   "fieldtype": "Small Text",
+   "label": "Note On Fee Voucher"
+  },
+  {
+   "fieldname": "sb_6",
+   "fieldtype": "Section Break",
+   "label": "Attendance"
+  },
+  {
+   "default": "08:00:00",
+   "fieldname": "late_after",
+   "fieldtype": "Time",
+   "label": "Student Late After"
+  },
+  {
+   "default": "60",
+   "fieldname": "min_checkout_gap",
+   "fieldtype": "Int",
+   "label": "Minutes Before A Second Punch Counts As Check Out"
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Only runs on days when at least one device has sent punches, so a broken device never marks everyone absent",
+   "fieldname": "auto_mark_absent",
+   "fieldtype": "Check",
+   "label": "Mark Absent Automatically"
+  },
+  {
+   "default": "10:00:00",
+   "fieldname": "absent_after",
+   "fieldtype": "Time",
+   "label": "Mark Absent After"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "School Holiday List",
+   "options": "Holiday List"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Academics",
+ "name": "School Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "School Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "School Accountant"
+  },
+  {
+   "read": 1,
+   "role": "School Office"
+  },
+  {
+   "read": 1,
+   "role": "School Teacher"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
